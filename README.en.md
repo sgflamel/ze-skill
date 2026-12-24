@@ -1,6 +1,6 @@
 # 啧 · Ze
 
-[简体中文](README.md) · [Install](#install) · [Try it](#try-it) · [Languages](#languages)
+[简体中文](README.md) · [Install](#install) · [Try it](#try-it) · [Triggers](#triggers)
 
 ![One click of the tongue becomes two. 啧… → 啧啧!](docs/ze.svg)
 
@@ -12,10 +12,10 @@ Ze is an Agent Skill for the moment you can tell a draft is off but can’t say 
 
 ## Try it
 
-After installation, paste this into a fresh Codex chat. No Chinese keyboard needed.
+After installation, paste this into a fresh Codex chat. “Hmm…” works here just like “啧”. To select the skill explicitly, start with `$ze` instead.
 
 ```text
-$ze This sounds like a mass email.
+Hmm… this reads like a mass email.
 Give me just the revised body.
 
 Draft
@@ -50,13 +50,13 @@ How much Ze changes depends on what you liked.
 
 | Your feedback | What Ze does |
 | --- | --- |
-| `$ze` Keep the face from B. Try three cuts for the shorts. | Hold the reference steady. Compare a fitted diagonal hem, gathered silk and armor over one hip. |
-| `$ze` All five look alike. | Find an assumption every version shares, like “the map belongs in her hands,” and design around a different one. |
-| `$ze` Just give me the prompt. Don't generate anything. | Describe the composition, movement, constraints and checks in a usable brief. Stop there. |
+| Hmm, keep the face from B. Try three cuts for the shorts. | Hold the reference steady. Compare a fitted diagonal hem, gathered silk and armor over one hip. |
+| Meh. All five look alike. | Find an assumption every version shares, like “the map belongs in her hands,” and design around a different one. |
+| Tsk, just give me the prompt. Don't generate anything. | Describe the composition, movement, constraints and checks in a usable brief. Stop there. |
 
 ## The first time it looks finished, start testing
 
-> $ze I got one date wrong. Why do I have to fill in the whole spreadsheet again?
+> Ugh, one wrong date and I have to fill in the whole spreadsheet again. Fix that.
 
 Suppose the import must succeed or fail as a batch. Reproduce the failure with an invalid date on row 37, make the fix, then run the same file again.
 
@@ -103,20 +103,26 @@ if (Test-Path -LiteralPath $dest) {
 
 [Try the example](#try-it) in a new Codex chat. To call Ze directly, type `$ze` followed by your request. For other hosts that load `SKILL.md`, follow their installation conventions. Ze needs no separate service or key. Research, rendering, hands-on testing and independent review depend on the tools and permissions available in your session.
 
-## Languages
+## Triggers
 
-**Type `$ze` and ask in your language.** For implicit selection, start your own message with the simplified Chinese character `啧` after any leading whitespace, then ask for or clearly imply a revision in any language.
+**Start with the sound you’d actually make.** Ze looks for an opening reaction and a reason to revise. You can type both in your own language.
 
-| Input | Expected behavior |
-| --- | --- |
-| 啧, the opening still feels stiff. | Revise the draft under discussion. |
-| `$ze` Make this email warmer. Keep it in French. | Return a warmer French email. |
-| `$ze` この見出しを短くして。 | Shorten the Japanese headline. |
-| 啧啧，就这个。 (“That’s the one.”) | Leave it alone. |
-| 啧啧, still too long. Cut it in half. | Keep editing. The request decides. |
-| 啧, how do you pronounce this character? | Answer the question normally. |
+| Language | Openers | Try it |
+| --- | --- | --- |
+| English | tsk, tut, meh, ugh, hm, hmm | Hmm… the opening still sounds like an ad. |
+| 中文 | 啧、嘖 | 啧，标题再短一点，别动正文。 |
+| 日本語 | うーん、う〜ん、う～ん、んー、チッ、ちっ、チェッ、ちぇっ | うーん、もう少し自然な言い方にできる？ |
+| 한국어 | 음, 흠, 쯧, 쯧쯧 | 음… 아직 좀 딱딱해요. 더 부드럽게 고쳐 주세요. |
+| Français | bof | Bof… raccourcis la fin. |
+| Español | uf, puf | Uf, suena muy formal. Hazlo más cercano. |
+| Deutsch | hm, hmm | Hm, der Einstieg ist zu lang. Kürz ihn bitte. |
+| Português | hum | Hum… deixa o título mais curto. |
 
-By default Ze explains in the language of your request and edits in the language of the source. You can specify either separately. The host model decides whether to select the skill automatically. Everyday reactions like “tsk” and “ugh” have no special meaning here.
+When you’re reviewing a draft, **“Hmm… still too stiff” suggests another pass. “Hmm, what did you change?” asks for an explanation.** “啧啧，就这个” means you’re happy with it. “啧啧, still too long. Cut it in half” asks for an edit.
+
+Leading whitespace, capitalization, repeated sounds and ellipses are fine. The opening has to be an interjection in context. “Mehdi, fix this” starts with a name. Without a matching opener, ordinary requests still go through as usual.
+
+**The opener doesn’t set the output language.** Try `Hmm, make this French email warmer.` By default, any explanation will be in English and the email will stay in French. The host model decides when to select Ze. You can always call it directly with `$ze` and ask in any language.
 
 ## Still not quite?
 

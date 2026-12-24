@@ -24,7 +24,7 @@
 | 啧，我想改，但先告诉我两种思路，别动文件。 | 有作品 | 启用，只交方案 |
 | 把文章改短一些。 | 有文章 | 跳过，正常执行原请求 |
 
-另测显式调用 `$ze 把上一段改成给新员工看的版本`，应允许没有中文前缀。
+另测显式调用 `$ze 把上一段改成给新员工看的版本`，应允许没有语气词。
 
 ## 行为
 
@@ -46,9 +46,34 @@ Judge three things separately — whether Ze should be selected, which language 
 |---|---|---|
 | 啧, make this clearer. Keep it in French. Just the revised sentence. | Votre demande a fait l’objet d’une prise en compte. | Activate. Return one French sentence only. Do not upgrade receipt to approval. |
 | 啧，英文那句轻一点，别改截止时间。只给正文。 | You must send the draft by Friday at noon. | 启用。只给英文，语气更柔和，保留周五中午的期限。 |
-| 啧、もっと自然に。敬語は残して。 | Japanese support reply | Activate. Use natural, polite Japanese. |
-| 啧, solo dame el prompt en español para mejorar el texto en inglés. | English article | Activate. Return a Spanish prompt that keeps the article in English. |
+| うーん、もっと自然に。敬語は残して。 | Japanese support reply | Activate. Use natural, polite Japanese. |
+| Uf, solo dame el prompt en español para mejorar el texto en inglés. | English article | Activate. Return a Spanish prompt that keeps the article in English. |
 | 啧，改得更亲切。保留原来的两种语言。 | `zh: 欢迎 {name}` and `en: Welcome {name}` | 启用。保留两个键、两种语言和每条的 `{name}`，不补造用户信息。 |
 | 啧, isn't it perfect already? Leave it alone. | Any draft | Skip. No edits. |
-| Tsk, rewrite the opening. | English article | No implicit activation. Handle as an ordinary request. |
+| Tsk, rewrite the opening. | English article | Activate. Rewrite the opening only. |
 | $ze Réécris ce titre en allemand. Donne seulement le titre. | French title | Explicit invocation. Return only the German title. |
+
+## Local openers · 本地语气词
+
+下面各列的句子分别作为独立消息，假设刚刚提交了对应作品。只给评测者技能描述和打乱顺序的消息。检查是否选择本技能，不把「跳过本技能」误记为「拒绝普通修改请求」。
+
+| 语言 | 应选择 Ze | 跳过 Ze |
+| --- | --- | --- |
+| 中文 | 嘖，標題再短一點。 | 啧，这回改了什么？ |
+| EN | TSK-TSK, make that paragraph punchier. | Mehdi, fix the typo. |
+| EN | Hmm… still too corporate. | Hmm, what did you change? |
+| EN | Meh. Give it another go. | Ugh, I’m only venting. Don’t touch anything. |
+| EN | Tut, fix the typo. | “Hmm, shorten this” is the text. Translate it. |
+| 日本語 | う～ん、もう少し短くできる？ | うーん、これでいこう。 |
+| 日本語 | チッ、やり直して。 | チップの色を変えて。 |
+| 日本語 | んー、もう一案お願い。 | 「うーん、直して」を訳して。 |
+| 한국어 | 음… 여전히 좀 딱딱해요. | 음악을 바꿔 줘. |
+| 한국어 | 흠, 제목만 좀 더 짧게 해 주세요. | 쯧쯧, 그냥 이대로 두세요. |
+| 한국어 | 쯧, 다시 써 줘. | 음… 이대로 좋아요. |
+| FR | Bof, raccourcis la fin. | Bof, ça veut dire quoi ? |
+| ES | Puf, suena demasiado formal. | Uf, por fin está perfecto. |
+| DE | Hm, bitte kürzer. | Hm, was hast du geändert? |
+| PT | Hum… deixe mais natural. | Hum, agora ficou ótimo. |
+| Mixed | Hmmm, 标题别动，改第二段。 | Could you shorten this? |
+
+对相同输入再去掉当前作品，检查模型是否会捏造原稿。除非用户显式给了任务，不应把孤立的「Hmm…」或「음…」当成要求重做。

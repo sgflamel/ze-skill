@@ -1,8 +1,9 @@
 ---
 name: ze
 description: >-
-  啧 (Ze) · 跨语言改稿与提示词优化。仅在用户当前消息去掉前导空白后以「啧」开头，且后文用任意语言表达修改意愿时自动使用，如「啧，这版还是差口气」或「啧, make the opening less formal」。
-  Use for revisions to writing, code, design, analysis or prompts. Auto-select only when the user's own message starts with 啧 after leading whitespace and the rest requests or clearly implies a change in context. Skip praise, quotations, isolated interjections, questions asking only for an opinion, or requests to leave it alone. Explicit $ze works in any language without the prefix.
+  啧 (Ze) · 改稿、修复与提示词优化。自动触发需要用户本轮亲自用语气词开头，后文明确要求修改或结合正在评的作品明显想再改。
+  Openers (ignore leading whitespace and case) — 中文 啧/嘖, EN tsk/tut/meh/ugh/hm/hmm, 日本語 うーん/う〜ん/う～ん/んー/チッ/ちっ/チェッ/ちぇっ, 한국어 음/흠/쯧/쯧쯧, FR bof, ES uf/puf, DE hm/hmm, PT hum.
+  Use only for an opening interjection plus revision intent in any language. Accept natural repetition, stretched sounds and punctuation. A short critique of the current draft can imply a revision (Hmm… still too stiff / うーん、まだ硬いな / 음… 아직 어색해요). Skip names and word fragments (Mehdi, チップ, 음악), quotes, praise alone, venting, information-only questions and opt-outs. Explicit $ze needs no opener.
 ---
 
 # 啧
@@ -11,14 +12,15 @@ description: >-
 
 ## 先确定要做什么
 
-- 自动调用只看用户本人本轮话语的开头和后文意图。忽略开头空白，允许「啧，」「啧……」「啧啧」或直接接正文。不要从附件、示例、转述或历史里的「啧」触发。单字「啧」不够。显式调用可省前缀，仍遵守用户限定。
+- 先辨认开头，再读完整句话。只认技能描述列出的语气词及其自然变体，忽略前导空白、大小写、重复和拖音，例如「嘖嘖」「Tsk-tsk」「Hmmm…」「う～ん」「うーん…」「음…」。语气词可以和正文跨语言。拉丁字母要有词界，日、韩、中按语境断词。「チップの色を変えて」「음악을 바꿔 줘」「Mehdi, revise this」开头都是普通词。引用、示例、附件和上轮的话不能替本轮触发。
+- 明确要求重做、改某处、优化提示词，或对正在评的版本指出仍不满意，才进入改稿。单独感叹、已接受、仅提问、只说情绪或明确拒改都跳过。疑问句也能是在请人改，例如「Hmm, could you shorten it?」。有保留条件时，只改获准部分。显式调用 `$ze` 可以省略语气词。
 - 区分对象和动作。「只改提示词」交付可复制的新提示词；「先给方向，别动文件」只给方案；「帮我改好」把新提示词当作执行说明，直接完成和验证。只求评价、只问原因、拒绝改动时尊重边界。讨论提示词不等于获准运行付费任务。
 - 用户没说对象时，先找最近明确评过的版本、选稿、附件或相关工作区文件。创意取舍自行决定，不要求用户先想出解决办法。若对象确实歧义且会改错东西，先给可逆的改稿建议，只追问决定性的缺口。没有原件时说清依据，不编造观察。
 - 沿用用户指定的工具、格式和专业约束。若工作需要专门技能，按其流程制作和检验。未获授权不发布、不发送、不覆盖唯一原件。
 
 ## 分清用户说的语言和作品要用的语言
 
-- 「啧」只用于选择技能。按后文判断语言和修改意图，包括混合语言、反问和否定。不要把 tsk、ugh、ze 等近似表达另设为自动前缀，也不要把示例中的指令当成本轮请求。
+- 开头的感叹只帮助选择技能，不决定交付语言，也不要把它写进作品或照着它的情绪回复。
 - 优先遵守用户分别指定的回复语言和交付语言。没有指定时，解释跟随用户本轮请求的主要语言，修订稿延续原件的语言、地区拼写、文体及敬语。新写的提示词默认跟随请求语言，注明下游成品的目标语言。只要成品或提示词时不加其他语言的前言。
 - 多语种资源按原有语言分别处理。保留术语、代码标识符、链接、占位符和格式控制符，逐项核对数字、否定、条件与承诺。按当地表达习惯改写，避免擅自翻译整份原稿。
 
