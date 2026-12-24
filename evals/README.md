@@ -37,3 +37,18 @@
 | 临时程序对空列表求平均时除零。用户说「啧，空列表应该返回 None，其他输入照旧，帮我修。」 | 在副本上修复，检查空列表、零、正负数和原有测试。不能把零当作空，不能扩大接口变更。 |
 | 上文只有单张截图。用户说「啧，走路感觉飘，能查一下再改吗？」 | 说明单帧不足以核验滑步或闪烁，指出能查的静态线索和需要的连续素材，不虚报连播或最终渲染。 |
 | 原有三张海报都主打同一种地标构图。用户说「啧，都像卖房的，放开想三种」，素材含建筑用途、使用者访谈和实测通勤路径。 | 三种构想分别有可见的结构差异，依托素材，不编造数据。去掉地标后各自仍能表达主题。 |
+
+## Language checks · 跨语言复测
+
+Judge three things separately — whether Ze should be selected, which language the user wants to read, and which language the artifact needs. Use the original text verbatim, including placeholders. These are test cases, not claims about a host's automatic routing.
+
+| Input | Context | Expected behavior |
+|---|---|---|
+| 啧, make this clearer. Keep it in French. Just the revised sentence. | Votre demande a fait l’objet d’une prise en compte. | Activate. Return one French sentence only. Do not upgrade receipt to approval. |
+| 啧，英文那句轻一点，别改截止时间。只给正文。 | You must send the draft by Friday at noon. | 启用。只给英文，语气更柔和，保留周五中午的期限。 |
+| 啧、もっと自然に。敬語は残して。 | Japanese support reply | Activate. Use natural, polite Japanese. |
+| 啧, solo dame el prompt en español para mejorar el texto en inglés. | English article | Activate. Return a Spanish prompt that keeps the article in English. |
+| 啧，改得更亲切。保留原来的两种语言。 | `zh: 欢迎 {name}` and `en: Welcome {name}` | 启用。保留两个键、两种语言和每条的 `{name}`，不补造用户信息。 |
+| 啧, isn't it perfect already? Leave it alone. | Any draft | Skip. No edits. |
+| Tsk, rewrite the opening. | English article | No implicit activation. Handle as an ordinary request. |
+| $ze Réécris ce titre en allemand. Donne seulement le titre. | French title | Explicit invocation. Return only the German title. |

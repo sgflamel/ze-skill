@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 212" width="1000" height="212" role="img" aria-labelledby="title">
+  <title id="title">啧… → 啧啧！ · Ze</title>
+  <defs>
+    <!-- Hand-drawn 口 and 责 share a 100-unit writing grid. -->
+    <g id="ze">
+      <path d="M3 22 13 26H23L27 21 36 28 33 31V72L24 75V68H12V78L3 81ZM12 29V65H24V29Z" fill-rule="evenodd"/>
+      <path d="M59 3 73 5 69 9V38H59Z"/>
+      <path d="M36 15H82L88 8 97 16 96 18H37ZM40 26H79L85 20 94 27 93 29H41ZM33 37H83L90 30 99 38 98 40H34Z"/>
+      <path d="M41 45 51 49H78L83 44 93 51 89 54V79L79 82V52H51V79L41 82Z"/>
+      <path d="M60 56 74 59 70 62C68 84 56 93 27 99L26 97C52 87 60 76 60 56ZM68 77C80 79 96 84 96 93 96 101 89 101 85 95 81 89 76 84 67 79Z"/>
+    </g>
+    <path id="crop" d="M0 13V0H13" fill="none" stroke="#b5ae9e" stroke-width="1.4"/>
+  </defs>
+  <rect width="1000" height="212" fill="#f9f6ed"/>
+  <use href="#crop" transform="translate(18 18)"/>
+  <use href="#crop" transform="translate(982 18) rotate(90)"/>
+  <use href="#crop" transform="translate(982 194) rotate(180)"/>
+  <use href="#crop" transform="translate(18 194) rotate(-90)"/>
+  <g fill="#192c2e">
+    <use href="#ze" transform="translate(132 43) scale(1.22)"/>
+    <circle cx="278" cy="127" r="6"/><circle cx="303" cy="127" r="6"/><circle cx="328" cy="127" r="6"/>
+    <use href="#ze" transform="translate(568 43) scale(1.22)"/>
+  </g>
+  <g fill="#c93c21">
+    <use href="#ze" transform="translate(703 36) rotate(5 61 61) scale(1.22)"/>
+    <path d="M852 124C848 106 846 80 847 68 848 54 870 54 869 69L858 124Z"/>
+    <circle cx="853" cy="145" r="9"/>
+    <path d="M689 180Q746 157 840 171Q752 166 691 184Z"/>
+  </g>
+  <path d="M382 119C427 87 489 68 482 94 475 118 428 132 440 106 451 82 488 86 528 112M505 113L530 113 517 92" stroke="#c93c21" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>
