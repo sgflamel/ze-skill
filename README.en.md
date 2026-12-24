@@ -32,7 +32,7 @@ days later than planned?
 
 **One possible revision**
 
-> Professor Zhou, our exhibition has been extended through Friday. We’d love to keep the three maps you lent us last week on display. Could we return them a few days later than planned?
+> Professor Zhou, the exhibition now runs through Friday. Could we return the three maps you lent us last week a few days later than planned?
 
 Watch what happens to **Friday**. It’s the last day of the show. Write “We’ll return them on Friday” and a polite request has quietly become a decision made on someone else’s behalf.
 
@@ -50,9 +50,9 @@ How much Ze changes depends on what you liked.
 
 | Your feedback | What Ze does |
 | --- | --- |
-| “Keep the face from B. Try three cuts for the shorts.” | Hold the reference steady. Compare a fitted diagonal hem, gathered silk and armor over one hip. |
-| “All five look alike.” | Find an assumption every version shares, like “the map belongs in her hands,” and design around a different one. |
-| “Just give me the prompt. Don't generate anything.” | Describe the composition, movement, constraints and checks in a usable brief. Stop there. |
+| `$ze` Keep the face from B. Try three cuts for the shorts. | Hold the reference steady. Compare a fitted diagonal hem, gathered silk and armor over one hip. |
+| `$ze` All five look alike. | Find an assumption every version shares, like “the map belongs in her hands,” and design around a different one. |
+| `$ze` Just give me the prompt. Don't generate anything. | Describe the composition, movement, constraints and checks in a usable brief. Stop there. |
 
 ## The first time it looks finished, start testing
 
@@ -112,7 +112,8 @@ if (Test-Path -LiteralPath $dest) {
 | 啧, the opening still feels stiff. | Revise the draft under discussion. |
 | `$ze` Make this email warmer. Keep it in French. | Return a warmer French email. |
 | `$ze` この見出しを短くして。 | Shorten the Japanese headline. |
-| 啧啧，就这个。 (“That's the one.”) | Leave it alone. |
+| 啧啧，就这个。 (“That’s the one.”) | Leave it alone. |
+| 啧啧, still too long. Cut it in half. | Keep editing. The request decides. |
 | 啧, how do you pronounce this character? | Answer the question normally. |
 
 By default Ze explains in the language of your request and edits in the language of the source. You can specify either separately. The host model decides whether to select the skill automatically. Everyday reactions like “tsk” and “ugh” have no special meaning here.
