@@ -1,0 +1,4 @@
+interface:
+  display_name: "啧"
+  short_description: "把一句说不清的不满意，变成可执行的改稿提示词和经过验证的成品"
+  default_prompt: "用 $ze 保留上一版最好的部分，找出真正拖累效果的问题，改好并验证。"
