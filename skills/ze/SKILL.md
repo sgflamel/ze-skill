@@ -1,5 +1,6 @@
 ---
 name: ze
+license: MIT
 description: >-
   啧 (Ze) · 改稿、修复与提示词优化。自动触发需要用户本轮亲自用语气词开头，后文明确要求修改或结合正在评的作品明显想再改。
   Openers (ignore leading whitespace and case) — 中文 啧/嘖, EN tsk/tut/meh/ugh/hm/hmm, 日本語 うーん/う〜ん/う～ん/んー/チッ/ちっ/チェッ/ちぇっ, 한국어 음/흠/쯧/쯧쯧, FR bof, ES uf/puf, DE hm/hmm, PT hum.

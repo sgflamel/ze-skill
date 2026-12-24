@@ -1,6 +1,6 @@
 # 啧 · Ze
 
-[English](README.en.md) · [安装](#安装) · [试一条](#试一条) · [多语言触发](#多语言触发)
+[English](README.en.md) · [安装](#安装) · [试一条](#试一条) · [多语言触发](#多语言触发) · [MIT](LICENSE)
 
 ![从一声「啧……」到一声「啧啧！」](docs/ze.svg)
 
@@ -66,7 +66,14 @@
 
 ## 安装
 
-下载或克隆仓库，在仓库根目录按系统选一段执行。只复制 [skills/ze](skills/ze/)，保留已有安装。
+先克隆仓库。已下载源码的读者可以直接进入仓库根目录。
+
+```sh
+git clone https://github.com/sgflamel/ze-skill.git
+cd ze-skill
+```
+
+按系统选一段执行。只复制 [skills/ze](skills/ze/)，保留已有安装。
 
 **macOS / Linux**
 

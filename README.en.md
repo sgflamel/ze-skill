@@ -1,6 +1,6 @@
 # 啧 · Ze
 
-[简体中文](README.md) · [Install](#install) · [Try it](#try-it) · [Triggers](#triggers)
+[简体中文](README.md) · [Install](#install) · [Try it](#try-it) · [Triggers](#triggers) · [MIT](LICENSE)
 
 ![One click of the tongue becomes two. 啧… → 啧啧!](docs/ze.svg)
 
@@ -70,7 +70,14 @@ For substantial work, Ze looks at real references, gets a rough version working 
 
 ## Install
 
-Download or clone this repository. From the repository root, run the block for your system. It copies only [skills/ze](skills/ze/) and leaves an existing installation alone.
+Clone the repository, or open the root folder of a downloaded copy.
+
+```sh
+git clone https://github.com/sgflamel/ze-skill.git
+cd ze-skill
+```
+
+Run the block for your system. It copies only [skills/ze](skills/ze/) and leaves an existing installation alone.
 
 **macOS / Linux**
 
